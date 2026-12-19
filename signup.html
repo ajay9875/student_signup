@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Signup Form - Create your student account">
+    <title>Student Signup Form</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+    <div class="signup-box">
+
+        <!-- HEADER: introductory information -->
+        <header class="signup-header">
+            <h1>Student Signup</h1>
+            <p>Create your account to get started</p>
+        </header>
+
+        <!-- MAIN: signup form -->
+        <main class="signup-main">
+            <form id="signupForm" action="#" method="POST" novalidate>
+                <fieldset>
+                    <legend>Signup Details</legend>
+
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="eg. John Doe" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="eg. example@gmail.com" required>
+                    <small class="error" id="emailError"></small>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="eg. asdf@1234%^74" required>
+                    <small class="error" id="passwordError"></small>
+
+                    <label for="cpassword">Confirm Password</label>
+                    <input type="password" id="cpassword" name="cpassword" placeholder="eg. asdf@1234%^74" required>
+                    <small class="error" id="cpasswordError"></small>
+
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="male" required> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                        <label><input type="radio" name="gender" value="other"> Other</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            I agree to the
+                            <button type="button" onclick="openTandCmodal();" id="openModal">Terms &amp; Conditions</button>
+                        </label>
+                    </div>
+                    <small class="error" id="termsError"></small>
+
+                    <button type="submit">Signup</button>
+                </fieldset>
+            </form>
+        </main>
+
+        <!-- FOOTER: additional info / links -->
+        <footer class="signup-footer">
+            <p>&copy; 2025 Student Portal. All rights reserved.</p>
+            <p>
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Help</a> |
+                <a href="#">Contact Us</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Modal -->
+    <div id="tandc-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Terms &amp; Conditions</h2>
+            <div class="modal-body">
+                <p>1. <strong>Acceptance of Terms:</strong> By using this website and submitting this form, you agree to be bound by these Terms and Conditions.</p>
+                <p>2. <strong>Use of Information:</strong> All details submitted must be accurate and complete.</p>
+                <p>3. <strong>Privacy &amp; Data:</strong> Your personal data will be stored securely and used solely for processing your request.</p>
+                <p>4. <strong>Limitation of Liability:</strong> We are not liable for any direct or indirect damages arising from the use of this form.</p>
+            </div>
+            <button type="button" class="close-btn" id="agreeBtn">I Agree</button>
+        </div>
+    </div>
+
+    <script src="signup.js"></script>
+</body>
+</html>
